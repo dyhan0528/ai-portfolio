@@ -47,24 +47,10 @@ main{padding-bottom:3rem}
 #study-nav{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:.4rem;padding:.65rem 0;background:var(--cream);border-bottom:1px solid var(--line)}
 #status{color:var(--pine);margin:.35rem 0;overflow-wrap:anywhere}
 #status:empty{margin:0}
-.actions,.bundle,.question-actions{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center}
+.actions,.bundle{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center}
 .section-heading{padding-block:1.15rem .65rem}
-.bank-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(13rem,23%);gap:clamp(1rem,4vw,2.6rem)}
-.bank-layout>div{min-width:0}
-#question,.check-section,#content>article{border-top:1px solid var(--line);padding-block:1rem}
-#question-title{color:var(--pine);font-size:.9rem;font-weight:650;margin-bottom:.8rem}
-.question-actions{justify-content:space-between;margin:1rem 0 .55rem}
-.check-action,.question-tile label{cursor:pointer;display:flex;align-items:center;gap:.4rem;min-height:44px}
 input[type=checkbox]{accent-color:var(--pine);width:1.1rem;height:1.1rem;flex:none;margin:0}
 .question-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7.1rem),1fr));gap:.4rem}
-.question-tile{display:flex;min-width:0;border:1px solid var(--line);border-radius:4px}
-.question-tile label{flex:1;padding:0 .35rem;white-space:nowrap}.question-tile label.marked{background:var(--neon-soft)}
-.question-tile button{padding:.2rem .4rem;white-space:nowrap;border:0;border-left:1px solid var(--line);border-radius:0}
-.question-tile :focus-visible{outline-offset:-2px}
-.saved-panel{min-width:0;position:sticky;top:5rem;align-self:start;margin-top:1.15rem;padding-left:1rem;border-left:1px solid var(--line)}
-.saved-panel h3 span{font-size:.88rem;margin-left:.25rem;color:var(--pine)}
-.saved-panel ul{padding:0;list-style:none;max-height:36vh;overflow:auto}
-.saved-panel li+li{margin-top:.25rem}.saved-panel li button{width:100%;text-align:left;overflow-wrap:anywhere}
 .text,.box,.opts{white-space:pre-wrap;overflow-wrap:anywhere}
 .box{padding:.8rem 1rem;background:var(--neon-soft);border-left:3px solid var(--pine);margin:.75rem 0}
 .opts{display:grid;gap:.5rem;margin:.8rem 0}.option-copy{display:grid;grid-template-columns:1.3em minmax(0,1fr);gap:.45em;min-width:0}.question-stem{margin-block:.7rem}.box,.opts,.question-stem{line-height:1.75}
@@ -95,10 +81,9 @@ textarea{resize:vertical}
 .download-note{color:var(--muted);font-size:.88rem}
 @media(max-width:700px){
  .test-menu{gap:.35rem .7rem}.test-menu a{font-size:.83rem}
- .test-poster,.study-guide,.bank-layout{grid-template-columns:minmax(0,1fr)}
+ .test-poster,.study-guide{grid-template-columns:minmax(0,1fr)}
  .test-copy{padding-right:0}.test-poster h1{font-size:clamp(1.62rem,7.5vw,4rem)}.test-poster h1 span{display:inline}
  .test-portrait{height:clamp(132px,43vw,250px)}.test-portrait img{object-position:center 32%}
- .saved-panel{position:static;margin-top:0;border-left:0;border-top:1px solid var(--line);padding:.85rem 0}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}
 
@@ -107,3 +92,10 @@ textarea{resize:vertical}
 .tab-count{background:var(--neon-soft);color:var(--pine);border-radius:3px;padding:.03rem .3rem;font-size:.79em;font-variant-numeric:tabular-nums}
 @media(max-width:420px){#study-nav{gap:.26rem}#study-nav button{font-size:.84rem;padding-inline:.36rem;gap:.25rem}#study-nav .ui-icon{width:.98rem;height:.98rem}}
 @media(max-width:420px){#study-nav{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.28fr)}#study-nav button{min-width:0;justify-content:center;padding-inline:.15rem;gap:.18rem}#study-nav .ui-icon{width:.86rem;height:.86rem}.tab-count{padding-inline:.18rem}}
+
+#content>article{border-top:1px solid var(--line);padding-block:1rem}
+.check-section{max-width:720px;padding-bottom:1rem}
+.check-section .question-grid{grid-template-columns:repeat(auto-fill,minmax(4.75rem,1fr))}
+.number-check{display:flex;align-items:center;gap:.35rem;padding:.35rem .5rem;min-height:44px;border:1px solid var(--line);border-radius:4px;cursor:pointer;white-space:nowrap}
+.number-check:has(input:checked){background:var(--neon-soft);border-color:var(--pine);font-weight:750}
+.check-footer{margin-top:1rem}
