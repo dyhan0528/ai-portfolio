@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DOYOUHACK 원촌중 영어 오답 노트</title>
-<link rel="stylesheet" href="./study.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css"><link rel="stylesheet" href="./study.css">
 </head><body><a class="skip" href="#study-nav">학습 도구로 건너뛰기</a><header class="test-cover" id="top">
   <nav class="test-menu" aria-label="표지 메뉴">
     <a class="test-brand" href="#top"><img src="./doyouhack-neon.png" alt="DOYOUHACK" width="1254" height="1254"></a>
@@ -10,19 +10,20 @@
   </nav>
   <div class="test-poster">
     <div class="test-copy">
-      <p class="test-kicker">중2 영어 · 동아(윤정미) 교과서 7·8과</p>
+      <p class="test-kicker">중2 영어 · 동아(윤정미) 7·8과</p>
       <h1><span>ENGLISH</span> <span>TEST</span></h1>
-      <p class="test-info">원촌중 출제 유형 기반 · 실전모의고사 10회 · 250문항</p>
-      <ul class="test-schools" aria-label="동아 윤정미 교과서를 사용하는 중2 학교"><li>원촌중</li><li>대청중</li><li>대명중</li><li>대왕중</li><li>대치중</li><li>개원중</li></ul>
+      <dl class="test-stats"><div><dt>실전모의고사</dt><dd>10<span>회</span></dd></div><div><dt>총 문항</dt><dd>250<span>문항</span></dd></div></dl>
+      <p class="test-info">원촌중 출제 유형 기반</p>
+      <p class="school-label">관련 학교</p><ul class="test-schools" aria-label="동아 윤정미 교과서를 사용하는 중2 학교"><li>원촌중</li><li>대청중</li><li>대명중</li><li>대왕중</li><li>대치중</li><li>개원중</li></ul>
       <p class="test-promise">기말은 이걸로 내신 끝낸다.</p>
-      <a class="test-start primary" href="#study-nav" data-open-tab="bank">회차별 문제 보기</a>
+      <a class="test-start primary" href="#study-nav" data-open-tab="bank">회차별 문제 보기<svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
     </div>
     <figure class="test-portrait">
       <img src="./editorial-portrait.png" alt="파인 그린 조명을 받은 선글라스 차림의 남학생" fetchpriority="high">
     </figure>
   </div>
 </header>
-<main id="study"><nav id="study-nav" aria-label="학습 메뉴"><button data-tab="bank">문제 보기</button><button data-tab="manual">직접 입력</button><button data-tab="review">오답 모음 <span id="count"></span></button></nav><p id="status" role="status"></p><section id="content"></section><section class="study-guide" aria-labelledby="guide-title">
+<main id="study"><nav id="study-nav" aria-label="학습 메뉴"><button type="button" data-tab="bank"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6v14M3 5h4a5 5 0 0 1 5 5 5 5 0 0 1 5-5h4v13h-4a5 5 0 0 0-5 2 5 5 0 0 0-5-2H3z"/></svg><span>문제 보기</span></button><button type="button" data-tab="manual"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 16-1 5 5-1L20 8l-4-4ZM13 7l4 4"/></svg><span>직접 입력</span></button><button type="button" data-tab="review"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4h12v16l-6-4-6 4z"/></svg><span>오답 모음</span><span class="tab-count" id="count"></span></button></nav><p id="status" role="status"></p><section id="content"></section><section class="study-guide" aria-labelledby="guide-title">
   <div class="study-intro">
     <h2 id="guide-title">내신의 첫 번째 기준은<br>학교 수업입니다.</h2>
     <p>저는 영어 내신을 학원 없이 준비합니다. 선생님이 알려 주신 시험 범위와 수업에서 강조한 내용부터 정리하고, 제가 만든 모의고사로 부족한 부분을 찾아요.</p>
@@ -57,8 +58,11 @@ function save(message){
 function question(q,interactive=false){
  const passage=q.passage?'<div class="box"><strong>'+rich(q.passage.head)+'</strong><div>'+rich(q.passage.text)+'</div></div>':'';
  const boxes=(q.boxes||[]).map(([label,text])=>'<div class="box">'+(label?'<strong>'+rich(label)+'</strong><br>':'')+rich(text)+'</div>').join('');
- const opts=(q.opts||[]).map((option,i)=>interactive?'<label><input type="checkbox" value="'+circles[i]+'"> <span>'+circles[i]+' '+rich(option)+'</span></label>':'<div>'+circles[i]+' '+rich(option)+'</div>').join('');
- return passage+'<div class="text"><strong>'+rich(q.stem)+'</strong></div>'+boxes+(opts?'<div class="opts">'+opts+'</div>':'');
+ const opts=(q.opts||[]).map((option,i)=>{
+  const line='<span class="option-copy"><span>'+circles[i]+'</span><span>'+rich(option)+'</span></span>';
+  return interactive?'<label><input type="checkbox" value="'+circles[i]+'">'+line+'</label>':line;
+ }).join('');
+ return passage+'<div class="text question-stem"><strong>'+rich(q.stem)+'</strong></div>'+boxes+(opts?'<div class="opts">'+opts+'</div>':'');
 }
 function source(q){return q.round?q.round+'회 · '+q.n+'번 · '+q.area:'직접 입력';}
 function solution(q){return '<div class="text"><strong>정답 '+rich(q.ans||'미입력')+'</strong></div><div class="text">'+rich(q.exp)+'</div>';}
@@ -123,7 +127,7 @@ function download(kind){
  if(!qs.length)return;
  const title=kind==='questions'?'영어 오답 연습 문제지':'영어 오답 정답·해설';
  const rows=qs.map((q,i)=>'<article><h2>'+(i+1)+'. '+esc(source(q))+'</h2>'+(kind==='questions'?question(q)+'<p>답 __________________________</p>':solution(q)+(records[q.id].note?'<p class="text">내 오답 메모 · '+esc(records[q.id].note)+'</p>':''))+'</article>').join('');
- const style='body{font:16px/1.65 system-ui,sans-serif;color:#132e27;max-width:800px;margin:24px auto;padding:0 18px}h2{font-size:1rem}article{border-top:1px solid #aaa;padding:12px 0;break-inside:avoid}.box{border:1px solid #bbb;padding:10px;margin:10px 0}.text,.box{white-space:pre-wrap;overflow-wrap:anywhere}.opts{margin:10px 0}@page{size:A4;margin:15mm}@media print{button{display:none}body{margin:0;padding:0}}';
+ const style='body{font:16px/1.65 system-ui,sans-serif;color:#132e27;max-width:800px;margin:24px auto;padding:0 18px}h2{font-size:1rem}article{border-top:1px solid #aaa;padding:12px 0;break-inside:avoid}.box{border:1px solid #bbb;padding:10px;margin:10px 0}.text,.box{white-space:pre-wrap;overflow-wrap:anywhere}.opts{display:grid;gap:5px;margin:10px 0}.option-copy{display:grid;grid-template-columns:1.3em minmax(0,1fr);gap:.45em;overflow-wrap:anywhere}@page{size:A4;margin:15mm}@media print{button{display:none}body{margin:0;padding:0}}';
  const html='<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title><style>'+style+'</style><body><h1>'+title+'</h1><p>'+qs.length+'문항</p><button onclick="window.print()">인쇄 / PDF 저장</button>'+rows+'</body></html>';
  const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
  const a=document.createElement('a');a.href=url;a.download=title+'.html';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
