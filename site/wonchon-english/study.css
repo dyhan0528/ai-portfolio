@@ -1,4 +1,4 @@
-:root{--neon:#b0f800;--neon-soft:#efffd3;--cream:#fdfdfb;--black:#10130b;--pine:#254507;--muted:#424b3b;--line:#c9d3bd;--ui-font:"Pretendard Variable","Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;--editorial-font:"Noto Serif KR","Batang",Georgia,serif}
+:root{--neon:#b0f800;--neon-soft:#efffd3;--cream:#fdfdfb;--black:#10130b;--pine:#254507;--muted:#424b3b;--line:#c9d3bd;--ui-font:"Pretendard Variable","Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-serif}
 *{box-sizing:border-box}
 body{margin:0;background:var(--cream);color:var(--black);font:1rem/1.6 var(--ui-font)}
 h1,h2,h3,p{margin:0 0 .55rem;overflow-wrap:anywhere}
@@ -79,7 +79,6 @@ textarea{resize:vertical}
 [aria-invalid=true]{border-color:#922321}
 .review-grade{margin:.75rem 0}
 .study-guide{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(1rem,5vw,4rem);border-top:1px solid var(--black);margin-top:1.75rem;padding:1.35rem 0}
-.downloads h2{font-family:var(--editorial-font)}
 .study-intro h2{font:800 clamp(1.55rem,3.35vw,2.85rem)/1.2 var(--ui-font);letter-spacing:-.045em;margin-bottom:.8rem}
 .study-intro p,.study-steps p{font-weight:400;color:var(--muted);word-break:keep-all}
 .guide-highlight{display:inline-block;background:linear-gradient(to top,var(--neon) 0 46%,transparent 46%);color:var(--black);white-space:nowrap}
