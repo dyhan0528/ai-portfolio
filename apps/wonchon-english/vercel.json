@@ -1,0 +1,15 @@
+{
+  "framework": null,
+  "buildCommand": "",
+  "installCommand": "",
+  "outputDirectory": "public",
+  "redirects": [
+    { "source": "/", "destination": "/wonchon-english/", "permanent": false }
+  ],
+  "headers": [
+    {
+      "source": "/wonchon-english/pdf/:file",
+      "headers": [{ "key": "Content-Disposition", "value": "attachment" }]
+    }
+  ]
+}
