@@ -1,15 +1,4 @@
 {
   "buildCommand": "npm run build",
-  "outputDirectory": "site",
-  "headers": [
-    {
-      "headers": [
-        {
-          "key": "Content-Disposition",
-          "value": "attachment"
-        }
-      ],
-      "source": "/wonchon-english/pdf/:file"
-    }
-  ]
+  "outputDirectory": "site"
 }
