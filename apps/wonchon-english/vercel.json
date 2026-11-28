@@ -4,7 +4,8 @@
   "installCommand": "",
   "outputDirectory": "public",
   "redirects": [
-    { "source": "/wonchon-english", "destination": "/", "permanent": false }
+    { "source": "/wonchon-english", "destination": "/", "permanent": false },
+    { "source": "/wonchon-english/", "destination": "/", "permanent": false }
   ],
   "headers": [
     {
