@@ -175,4 +175,24 @@ document.querySelector('[data-download-menu]').addEventListener('click',event=>{
 window.addEventListener('hashchange',syncPageSection);
 render();
 syncPageSection();
-</script><script>if(location.protocol==="https:"||location.protocol==="http:"){document.querySelectorAll("[data-pdf]").forEach(link=>{link.href="/api/wonchon-download?file="+encodeURIComponent(link.dataset.pdf);link.removeAttribute("download");});}</script></body></html>
+</script><script>if(location.protocol==="https:"||location.protocol==="http:"){document.querySelectorAll("[data-pdf]").forEach(link=>{link.href="/api/wonchon-download?file="+encodeURIComponent(link.dataset.pdf);link.removeAttribute("download");});}</script>
+<script>
+/* 방문·다운로드 집계: axolve.kr 방문 기록에 쪽수만 남긴다(IP 원문 저장 없음, 쿠키 없음).
+   axolve.kr/admin/stats 의 "페이지별 조회"에서 /wonchon-english(방문) · /wonchon-english/download(다운로드) 로 보인다. */
+(function(){
+ if(location.hostname!=="wonchon-english.vercel.app")return;
+ var q=new URLSearchParams(location.search);
+ function track(path,campaign){
+  try{
+   fetch("https://axolve.kr/api/track",{method:"POST",mode:"no-cors",keepalive:true,
+    headers:{"Content-Type":"text/plain"},
+    body:JSON.stringify({t:"view",path:path,ref:document.referrer,utm_source:q.get("utm_source"),
+     utm_medium:q.get("utm_medium"),utm_campaign:campaign||q.get("utm_campaign")})});
+  }catch(e){}
+ }
+ track("/wonchon-english");
+ document.querySelectorAll("[data-pdf]").forEach(function(link){
+  link.addEventListener("click",function(){track("/wonchon-english/download",link.dataset.pdf);});
+ });
+})();
+</script></body></html>
